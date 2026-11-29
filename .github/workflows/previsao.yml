@@ -2,9 +2,9 @@ name: Previsao
 
 on:
   schedule:
-    - cron: '0 10 * * *'  # 5h no UTC-3
-    - cron: '0 23 * * *'  # 19h no UTC-3
-  workflow_dispatch:  # Permite execução manual
+    - cron: '17 10 * * *'  # 07:17 Brasília (10:17 UTC)
+    - cron: '17 23 * * *'  # 20:17 Brasília (23:17 UTC)
+  workflow_dispatch:
 
 permissions:
   contents: write  # Concede permissão de escrita para o conteúdo do repositório
