@@ -2,45 +2,45 @@ name: Previsao
 
 on:
   schedule:
-    - cron: '30 6 * * *'  # 07:17 Brasília (10:17 UTC)
-    - cron: '30 18 * * *'  # 20:17 Brasília (23:17 UTC)
+    - cron: '0 8 * * *'  # 05:00 Brasília (10:00 UTC)
+    - cron: '0 23 * * *'  # 20:00 Brasília (23:00 UTC)
   workflow_dispatch:
 
 permissions:
-  contents: write  # Concede permissão de escrita para o conteúdo do repositório
-  id-token: write  # Adicionado para garantir permissões de token
+  contents: write
+  id-token: write
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout Repository
-      uses: actions/checkout@v3
-      with:
-        persist-credentials: false  # Não persiste as credenciais padrão
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
-    - name: Set up Python
-      uses: actions/setup-python@v4
-      with:
-        python-version: '3.11'  # Especifica o uso do Python 3.11.9
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
 
-    - name: Install Dependencies
-      run: |
-        pip install numpy requests matplotlib pillow pytz
+      - name: Install Dependencies
+        run: |
+          pip install numpy requests matplotlib pillow pytz
 
-    - name: Run Script
-      env:
-        WU_API_KEY: ${{ secrets.WU_API_KEY }}
-      run: |
-        python previsaoTempo.py
+      - name: Run Script
+        env:
+          WU_API_KEY: ${{ secrets.WU_API_KEY }}
+        run: |
+          python previsaoTempo.py
 
-    - name: Commit and Push Changes
-      env:
-        GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      run: |
-        git config user.name 'github-actions[bot]'
-        git config user.email 'github-actions[bot]@users.noreply.github.com'
-        git add previsao.png
-        git commit -m 'Atualização automática da previsão' || echo "Nada para commitar"
-        git push https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }} HEAD:main
+      - name: Commit and Push Changes
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git add previsao.png
+          git commit -m 'Atualização automática da previsão' || echo "Nada para commitar"
+          git push https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }} HEAD:main
